@@ -1,0 +1,412 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOVENTRA | Admin Dashboard</title><style>
+:root {
+  --primary:#6257e8;
+  --secondary:#16b8c5;
+  --bg:#f4f6fc;
+  --card:#ffffff;
+  --text:#20243a;
+  --muted:#858ba3;
+  --sidebar:#191b38;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  transition:.3s;
+}
+
+.layout {
+  display:flex;
+  min-height:100vh;
+}
+
+.sidebar {
+  width:250px;
+  background:var(--sidebar);
+  color:white;
+  padding:25px 17px;
+  flex-shrink:0;
+}
+
+.logo {
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:2px;
+  padding:10px;
+  margin-bottom:35px;
+}
+
+.logo span {
+  color:#26d5d0;
+}
+
+.menu-title {
+  color:#858ba3;
+  font-size:11px;
+  margin:25px 10px 12px;
+  letter-spacing:1px;
+}
+
+.nav {
+  display:block;
+  padding:13px 14px;
+  margin:5px 0;
+  border-radius:10px;
+  color:#c4c6dc;
+  cursor:pointer;
+  text-decoration:none;
+  font-size:14px;
+}
+
+.nav:hover,.nav.active {
+  background:linear-gradient(100deg,#6257e8,#8a63ee);
+  color:white;
+}
+
+.main {
+  flex:1;
+  min-width:0;
+  padding:25px;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:30px;
+  flex-wrap:wrap;
+}
+
+.topbar h1 {
+  font-size:25px;
+}
+
+.subtitle {
+  color:var(--muted);
+  margin-top:6px;
+  font-size:13px;
+}
+
+.actions {
+  display:flex;
+  gap:10px;
+}
+
+button {
+  border:0;
+  cursor:pointer;
+  padding:11px 15px;
+  border-radius:9px;
+  font-weight:600;
+}
+
+.theme-btn {
+  background:var(--card);
+  color:var(--text);
+}
+
+.primary-btn {
+  background:var(--primary);
+  color:white;
+}
+
+.welcome {
+  background:linear-gradient(110deg,#6257e8,#17b9c5);
+  color:white;
+  border-radius:17px;
+  padding:27px;
+  margin-bottom:25px;
+  box-shadow:0 10px 25px #6257e833;
+}
+
+.welcome h2 {
+  font-size:22px;
+  margin-bottom:10px;
+}
+
+.welcome p {
+  font-size:14px;
+  opacity:.9;
+}
+
+.section-heading {
+  font-size:18px;
+  margin:25px 0 15px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:17px;
+}
+
+.card {
+  background:var(--card);
+  padding:21px;
+  border-radius:15px;
+  box-shadow:0 4px 18px #25294a0b;
+  border:1px solid #88888812;
+}
+
+.stat-label {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.stat-value {
+  font-size:27px;
+  font-weight:800;
+  margin:14px 0 7px;
+}
+
+.stat-note {
+  color:#13a77b;
+  font-size:12px;
+}
+
+.icon {
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:21px;
+}
+
+.blue {background:#e8edff;color:#6257e8;}
+.purple {background:#f0e9ff;color:#9362e8;}
+.green {background:#e2f8ef;color:#10a777;}
+.orange {background:#fff1df;color:#e99b34;}
+
+.content-grid {
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:18px;
+  margin-top:22px;
+}
+
+.panel {
+  background:var(--card);
+  padding:22px;
+  border-radius:15px;
+  box-shadow:0 4px 18px #25294a0b;
+}
+
+.panel h3 {
+  margin-bottom:18px;
+  font-size:16px;
+}
+
+.activity {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid #88888820;
+  font-size:13px;
+}
+
+.activity:last-child {
+  border-bottom:0;
+}
+
+.activity-icon {
+  width:37px;
+  height:37px;
+  display:grid;
+  place-items:center;
+  background:#e9eaff;
+  border-radius:10px;
+}
+
+.status {
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:11px;
+  background:#e2f8ef;
+  color:#11996e;
+}
+
+.customizer {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.color-choice {
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  border:3px solid white;
+  outline:1px solid #ddd;
+}
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:30px 0 10px;
+}
+
+body.dark {
+  --bg:#111426;
+  --card:#1c2036;
+  --text:#f1f2ff;
+  --muted:#a1a6c0;
+}
+
+body.dark .theme-btn {
+  background:#292e49;
+}
+
+@media(max-width:1000px) {
+  .stats {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:700px) {
+  .layout {
+    display:block;
+  }
+
+  .sidebar {
+    width:100%;
+    padding:12px;
+  }
+
+  .logo {
+    margin-bottom:10px;
+    padding:8px;
+  }
+
+  .menu-title {
+    display:none;
+  }
+
+  .nav {
+    display:inline-block;
+    padding:10px;
+    margin:3px;
+    font-size:12px;
+  }
+
+  .main {
+    padding:17px;
+  }
+
+  .content-grid {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:420px) {
+  .stats {
+    grid-template-columns:1fr;
+  }
+}
+</style></head><body><div class="layout"><aside class="sidebar">
+  <div class="logo">MOVE<span>NTRA</span></div>  <div class="menu-title">MAIN MENU</div>
+  <a class="nav active" href="#dashboard">🏠 Dashboard</a>
+  <a class="nav" href="#orders">📦 Orders</a>
+  <a class="nav" href="#customers">👥 Customers</a>
+  <a class="nav" href="#riders">🚚 Riders</a>  <div class="menu-title">MANAGEMENT</div>
+  <a class="nav" href="#business">🏢 Business</a>
+  <a class="nav" href="#reports">📊 Reports</a>
+  <a class="nav" href="#settings">⚙️ Settings</a>
+</aside><main class="main"><header class="topbar">
+  <div>
+    <h1>Dashboard Overview</h1>
+    <p class="subtitle">Welcome to MOVENTRA Management Center</p>
+  </div>  <div class="actions">
+    <button class="theme-btn" onclick="toggleDark()">🌙 Theme</button>
+    <button class="primary-btn" onclick="alert('MOVENTRA Admin Dashboard')">Admin</button>
+  </div>
+</header><section class="welcome">
+  <h2>Welcome to MOVENTRA 👋</h2>
+  <p>Your smart delivery management platform. Manage your business from one place.</p>
+</section><h2 class="section-heading">Business Statistics</h2><section class="stats">  <div class="card">
+    <div class="icon blue">📦</div>
+    <div class="stat-label">Total Orders</div>
+    <div class="stat-value">0</div>
+    <div class="stat-note">Ready for integration</div>
+  </div>  <div class="card">
+    <div class="icon purple">🚚</div>
+    <div class="stat-label">Active Deliveries</div>
+    <div class="stat-value">0</div>
+    <div class="stat-note">Live delivery tracking</div>
+  </div>  <div class="card">
+    <div class="icon green">👥</div>
+    <div class="stat-label">Total Customers</div>
+    <div class="stat-value">0</div>
+    <div class="stat-note">Customer management</div>
+  </div>  <div class="card">
+    <div class="icon orange">💰</div>
+    <div class="stat-label">Total Revenue</div>
+    <div class="stat-value">₹0</div>
+    <div class="stat-note">Revenue analytics</div>
+  </div></section><section class="content-grid">  <div class="panel">
+    <h3>Recent Activities</h3><div class="activity">
+  <div class="activity-icon">📦</div>
+  <div>Order Management Module<br><small>Awaiting integration</small></div>
+</div>
+
+<div class="activity">
+  <div class="activity-icon">👤</div>
+  <div>Customer Management<br><small>Awaiting integration</small></div>
+</div>
+
+<div class="activity">
+  <div class="activity-icon">🚚</div>
+  <div>Rider Management<br><small>Awaiting integration</small></div>
+</div>
+
+  </div>  <div class="panel">
+    <h3>Customize Dashboard</h3>
+    <p class="subtitle">Choose your preferred primary color.</p><div class="customizer" style="margin-top:20px">
+  <button class="color-choice" style="background:#6257e8" onclick="changeColor('#6257e8')"></button>
+  <button class="color-choice" style="background:#087fba" onclick="changeColor('#087fba')"></button>
+  <button class="color-choice" style="background:#119b79" onclick="changeColor('#119b79')"></button>
+  <button class="color-choice" style="background:#db5b92" onclick="changeColor('#db5b92')"></button>
+  <button class="color-choice" style="background:#e28b2d" onclick="changeColor('#e28b2d')"></button>
+</div>
+
+  </div></section><footer>
+  © 2026 MOVENTRA · Smart Delivery Management Platform
+</footer></main>
+</div><script>
+function toggleDark() {
+  document.body.classList.toggle('dark');
+  localStorage.setItem(
+    'moventraDark',
+    document.body.classList.contains('dark')
+  );
+}
+
+function changeColor(color) {
+  document.documentElement.style.setProperty('--primary',color);
+  localStorage.setItem('moventraColor',color);
+}
+
+if(localStorage.getItem('moventraDark')==='true') {
+  document.body.classList.add('dark');
+}
+
+const savedColor=localStorage.getItem('moventraColor');
+if(savedColor) changeColor(savedColor);
+</script></body>
+</html>
