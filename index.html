@@ -1,8 +1,11 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MOVENTRA | Admin Dashboard</title><style>
+<title>MOVENTRA | Admin Dashboard</title>
+
+<style>
 :root {
   --primary:#6257e8;
   --secondary:#16b8c5;
@@ -24,6 +27,83 @@ body {
   background:var(--bg);
   color:var(--text);
   transition:.3s;
+}
+
+body.dark {
+  --bg:#111426;
+  --card:#1c2036;
+  --text:#f1f2ff;
+  --muted:#a1a6c0;
+}
+
+button {
+  border:0;
+  cursor:pointer;
+  padding:11px 15px;
+  border-radius:9px;
+  font-weight:600;
+}
+
+input {
+  width:100%;
+  padding:13px;
+  margin:9px 0 15px;
+  border:1px solid #ddd;
+  border-radius:9px;
+  font-size:15px;
+}
+
+.login-screen {
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.login-card {
+  background:var(--card);
+  color:var(--text);
+  width:100%;
+  max-width:420px;
+  padding:30px;
+  border-radius:18px;
+  box-shadow:0 10px 35px #00000015;
+}
+
+.login-logo {
+  text-align:center;
+  font-size:29px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+
+.login-logo span {
+  color:#16b8c5;
+}
+
+.login-card h2 {
+  text-align:center;
+  margin:20px 0;
+}
+
+.login-card label {
+  font-size:13px;
+  font-weight:600;
+}
+
+.login-btn {
+  width:100%;
+  background:var(--primary);
+  color:white;
+  font-size:15px;
+}
+
+.message {
+  margin-top:15px;
+  font-size:13px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
 }
 
 .layout {
@@ -102,14 +182,7 @@ body {
 .actions {
   display:flex;
   gap:10px;
-}
-
-button {
-  border:0;
-  cursor:pointer;
-  padding:11px 15px;
-  border-radius:9px;
-  font-weight:600;
+  flex-wrap:wrap;
 }
 
 .theme-btn {
@@ -231,15 +304,6 @@ button {
   border-radius:10px;
 }
 
-.status {
-  display:inline-block;
-  padding:6px 10px;
-  border-radius:20px;
-  font-size:11px;
-  background:#e2f8ef;
-  color:#11996e;
-}
-
 .customizer {
   display:flex;
   align-items:center;
@@ -255,6 +319,16 @@ button {
   outline:1px solid #ddd;
 }
 
+.db-status {
+  margin-top:18px;
+  padding:13px;
+  border-radius:10px;
+  background:#e2f8ef;
+  color:#11996e;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
 footer {
   text-align:center;
   color:var(--muted);
@@ -262,15 +336,8 @@ footer {
   padding:30px 0 10px;
 }
 
-body.dark {
-  --bg:#111426;
-  --card:#1c2036;
-  --text:#f1f2ff;
-  --muted:#a1a6c0;
-}
-
-body.dark .theme-btn {
-  background:#292e49;
+.hidden {
+  display:none !important;
 }
 
 @media(max-width:1000px) {
@@ -319,94 +386,516 @@ body.dark .theme-btn {
     grid-template-columns:1fr;
   }
 }
-</style></head><body><div class="layout"><aside class="sidebar">
-  <div class="logo">MOVE<span>NTRA</span></div>  <div class="menu-title">MAIN MENU</div>
-  <a class="nav active" href="#dashboard">🏠 Dashboard</a>
-  <a class="nav" href="#orders">📦 Orders</a>
-  <a class="nav" href="#customers">👥 Customers</a>
-  <a class="nav" href="#riders">🚚 Riders</a>  <div class="menu-title">MANAGEMENT</div>
-  <a class="nav" href="#business">🏢 Business</a>
-  <a class="nav" href="#reports">📊 Reports</a>
-  <a class="nav" href="#settings">⚙️ Settings</a>
-</aside><main class="main"><header class="topbar">
-  <div>
-    <h1>Dashboard Overview</h1>
-    <p class="subtitle">Welcome to MOVENTRA Management Center</p>
-  </div>  <div class="actions">
-    <button class="theme-btn" onclick="toggleDark()">🌙 Theme</button>
-    <button class="primary-btn" onclick="alert('MOVENTRA Admin Dashboard')">Admin</button>
+</style>
+</head>
+
+<body>
+
+<!-- ADMIN LOGIN -->
+<section id="loginScreen" class="login-screen">
+  <div class="login-card">
+
+    <div class="login-logo">
+      MOVE<span>NTRA</span>
+    </div>
+
+    <h2>Admin Login</h2>
+
+    <form id="loginForm">
+
+      <label>Email Address</label>
+      <input
+        id="email"
+        type="email"
+        placeholder="Enter admin email"
+        autocomplete="username"
+        required
+      >
+
+      <label>Password</label>
+      <input
+        id="password"
+        type="password"
+        placeholder="Enter password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button
+        id="loginBtn"
+        class="login-btn"
+        type="submit"
+      >
+        Secure Login
+      </button>
+
+    </form>
+
+    <p id="loginMessage" class="message"></p>
+
   </div>
-</header><section class="welcome">
-  <h2>Welcome to MOVENTRA 👋</h2>
-  <p>Your smart delivery management platform. Manage your business from one place.</p>
-</section><h2 class="section-heading">Business Statistics</h2><section class="stats">  <div class="card">
-    <div class="icon blue">📦</div>
-    <div class="stat-label">Total Orders</div>
-    <div class="stat-value">0</div>
-    <div class="stat-note">Ready for integration</div>
-  </div>  <div class="card">
-    <div class="icon purple">🚚</div>
-    <div class="stat-label">Active Deliveries</div>
-    <div class="stat-value">0</div>
-    <div class="stat-note">Live delivery tracking</div>
-  </div>  <div class="card">
-    <div class="icon green">👥</div>
-    <div class="stat-label">Total Customers</div>
-    <div class="stat-value">0</div>
-    <div class="stat-note">Customer management</div>
-  </div>  <div class="card">
-    <div class="icon orange">💰</div>
-    <div class="stat-label">Total Revenue</div>
-    <div class="stat-value">₹0</div>
-    <div class="stat-note">Revenue analytics</div>
-  </div></section><section class="content-grid">  <div class="panel">
-    <h3>Recent Activities</h3><div class="activity">
-  <div class="activity-icon">📦</div>
-  <div>Order Management Module<br><small>Awaiting integration</small></div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<div id="dashboard" class="layout hidden">
+
+  <aside class="sidebar">
+
+    <div class="logo">MOVE<span>NTRA</span></div>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <a class="nav active" href="#dashboardHome">🏠 Dashboard</a>
+    <a class="nav" href="#orders">📦 Orders</a>
+    <a class="nav" href="#customers">👥 Customers</a>
+    <a class="nav" href="#riders">🚚 Riders</a>
+
+    <div class="menu-title">MANAGEMENT</div>
+
+    <a class="nav" href="#business">🏢 Business</a>
+    <a class="nav" href="#reports">📊 Reports</a>
+    <a class="nav" href="#settings">⚙️ Settings</a>
+
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+
+      <div>
+        <h1>Dashboard Overview</h1>
+        <p class="subtitle">
+          Welcome to MOVENTRA Management Center
+        </p>
+      </div>
+
+      <div class="actions">
+        <button id="themeBtn" class="theme-btn">
+          🌙 Theme
+        </button>
+
+        <button id="logoutBtn" class="primary-btn">
+          Logout
+        </button>
+      </div>
+
+    </header>
+
+    <section class="welcome">
+
+      <h2>Welcome to MOVENTRA 👋</h2>
+
+      <p>
+        Your smart delivery management platform.
+        Manage your business from one place.
+      </p>
+
+      <p id="adminEmail" style="margin-top:12px"></p>
+
+    </section>
+
+    <h2 class="section-heading">Business Statistics</h2>
+
+    <section class="stats">
+
+      <div class="card">
+        <div class="icon blue">📦</div>
+        <div class="stat-label">Total Orders</div>
+        <div class="stat-value">0</div>
+        <div class="stat-note">Ready for integration</div>
+      </div>
+
+      <div class="card">
+        <div class="icon purple">🚚</div>
+        <div class="stat-label">Active Deliveries</div>
+        <div class="stat-value">0</div>
+        <div class="stat-note">Live delivery tracking</div>
+      </div>
+
+      <div class="card">
+        <div class="icon green">👥</div>
+        <div class="stat-label">Total Customers</div>
+        <div class="stat-value">0</div>
+        <div class="stat-note">Customer management</div>
+      </div>
+
+      <div class="card">
+        <div class="icon orange">💰</div>
+        <div class="stat-label">Total Revenue</div>
+        <div class="stat-value">₹0</div>
+        <div class="stat-note">Revenue analytics</div>
+      </div>
+
+    </section>
+
+    <section class="content-grid">
+
+      <div class="panel">
+
+        <h3>Recent Activities</h3>
+
+        <div class="activity">
+          <div class="activity-icon">📦</div>
+          <div>
+            Order Management Module<br>
+            <small>Awaiting integration</small>
+          </div>
+        </div>
+
+        <div class="activity">
+          <div class="activity-icon">👤</div>
+          <div>
+            Customer Management<br>
+            <small>Awaiting integration</small>
+          </div>
+        </div>
+
+        <div class="activity">
+          <div class="activity-icon">🚚</div>
+          <div>
+            Rider Management<br>
+            <small>Awaiting integration</small>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="panel">
+
+        <h3>Customize Dashboard</h3>
+
+        <p class="subtitle">
+          Choose your preferred primary color.
+        </p>
+
+        <div class="customizer" style="margin-top:20px">
+
+          <button class="color-choice"
+            style="background:#6257e8"
+            data-color="#6257e8"></button>
+
+          <button class="color-choice"
+            style="background:#087fba"
+            data-color="#087fba"></button>
+
+          <button class="color-choice"
+            style="background:#119b79"
+            data-color="#119b79"></button>
+
+          <button class="color-choice"
+            style="background:#db5b92"
+            data-color="#db5b92"></button>
+
+          <button class="color-choice"
+            style="background:#e28b2d"
+            data-color="#e28b2d"></button>
+
+        </div>
+
+        <div id="databaseStatus" class="db-status">
+          Checking database connection...
+        </div>
+
+      </div>
+
+    </section>
+
+    <footer>
+      © 2026 MOVENTRA · Smart Delivery Management Platform
+    </footer>
+
+  </main>
+
 </div>
 
-<div class="activity">
-  <div class="activity-icon">👤</div>
-  <div>Customer Management<br><small>Awaiting integration</small></div>
-</div>
+<script type="module">
 
-<div class="activity">
-  <div class="activity-icon">🚚</div>
-  <div>Rider Management<br><small>Awaiting integration</small></div>
-</div>
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
-  </div>  <div class="panel">
-    <h3>Customize Dashboard</h3>
-    <p class="subtitle">Choose your preferred primary color.</p><div class="customizer" style="margin-top:20px">
-  <button class="color-choice" style="background:#6257e8" onclick="changeColor('#6257e8')"></button>
-  <button class="color-choice" style="background:#087fba" onclick="changeColor('#087fba')"></button>
-  <button class="color-choice" style="background:#119b79" onclick="changeColor('#119b79')"></button>
-  <button class="color-choice" style="background:#db5b92" onclick="changeColor('#db5b92')"></button>
-  <button class="color-choice" style="background:#e28b2d" onclick="changeColor('#e28b2d')"></button>
-</div>
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-  </div></section><footer>
-  © 2026 MOVENTRA · Smart Delivery Management Platform
-</footer></main>
-</div><script>
-function toggleDark() {
-  document.body.classList.toggle('dark');
-  localStorage.setItem(
-    'moventraDark',
-    document.body.classList.contains('dark')
-  );
+import {
+  getFirestore,
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+
+/* FIREBASE CONFIGURATION */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyABaomcg_6mQTT27ZdOUMq_T11O-8c5EjY",
+  authDomain: "moventra-delivery-platform.firebaseapp.com",
+  projectId: "moventra-delivery-platform",
+  storageBucket: "moventra-delivery-platform.firebasestorage.app",
+  messagingSenderId: "660055433179",
+  appId: "1:660055433179:web:d22eede5fa2e2f759a11fe"
+};
+
+
+/* INITIALIZE FIREBASE */
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+
+/* ADMIN UID */
+
+const ADMIN_UID = "lEtvknIbBlODFTnUUOwAA8tb0sL2";
+
+
+/* ELEMENTS */
+
+const loginScreen = document.getElementById("loginScreen");
+const dashboard = document.getElementById("dashboard");
+const loginForm = document.getElementById("loginForm");
+const loginBtn = document.getElementById("loginBtn");
+const loginMessage = document.getElementById("loginMessage");
+const databaseStatus = document.getElementById("databaseStatus");
+
+
+/* SCREEN CONTROL */
+
+function showLogin(message = "") {
+
+  dashboard.classList.add("hidden");
+  loginScreen.classList.remove("hidden");
+
+  loginMessage.textContent = message;
+
 }
+
+function showDashboard(user) {
+
+  loginScreen.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+
+  document.getElementById("adminEmail").textContent =
+    "Logged in as: " + user.email;
+
+}
+
+
+/* FIRESTORE CONNECTION CHECK */
+
+async function checkDatabase() {
+
+  databaseStatus.textContent =
+    "Checking MOVENTRA database...";
+
+  try {
+
+    const businessRef = doc(
+      db,
+      "businesses",
+      "moventra-main"
+    );
+
+    const businessSnap = await getDoc(businessRef);
+
+    if (businessSnap.exists()) {
+
+      const business = businessSnap.data();
+
+      databaseStatus.textContent =
+        "✓ Firestore Connected | Business: " +
+        (business.name || "MOVENTRA");
+
+    } else {
+
+      databaseStatus.textContent =
+        "Connected, but business document was not found.";
+
+    }
+
+  } catch (error) {
+
+    console.error("Firestore error:", error);
+
+    databaseStatus.textContent =
+      "Database connection error: " + error.message;
+
+  }
+
+}
+
+
+/* LOGIN */
+
+loginForm.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const email =
+    document.getElementById("email").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  loginBtn.disabled = true;
+  loginBtn.textContent = "Signing in...";
+
+  loginMessage.textContent =
+    "Verifying Admin credentials...";
+
+  try {
+
+    const result = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    if (result.user.uid !== ADMIN_UID) {
+
+      await signOut(auth);
+
+      showLogin(
+        "Access denied. This account is not an authorized MOVENTRA Admin."
+      );
+
+    } else {
+
+      showDashboard(result.user);
+
+      await checkDatabase();
+
+    }
+
+  } catch (error) {
+
+    console.error("Login error:", error);
+
+    showLogin(
+      "Login failed: " + error.message
+    );
+
+  } finally {
+
+    loginBtn.disabled = false;
+    loginBtn.textContent = "Secure Login";
+
+  }
+
+});
+
+
+/* AUTHENTICATION STATE */
+
+onAuthStateChanged(auth, async function(user) {
+
+  if (user) {
+
+    if (user.uid === ADMIN_UID) {
+
+      showDashboard(user);
+
+      await checkDatabase();
+
+    } else {
+
+      await signOut(auth);
+
+      showLogin(
+        "Unauthorized account. Please use the registered Admin account."
+      );
+
+    }
+
+  } else {
+
+    showLogin();
+
+  }
+
+});
+
+
+/* LOGOUT */
+
+document.getElementById("logoutBtn")
+  .addEventListener("click", async function() {
+
+    try {
+
+      await signOut(auth);
+
+      showLogin("You have successfully logged out.");
+
+    } catch (error) {
+
+      alert("Logout error: " + error.message);
+
+    }
+
+  });
+
+
+/* DARK MODE */
+
+document.getElementById("themeBtn")
+  .addEventListener("click", function() {
+
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+      "moventraDark",
+      document.body.classList.contains("dark")
+    );
+
+  });
+
+
+if (localStorage.getItem("moventraDark") === "true") {
+
+  document.body.classList.add("dark");
+
+}
+
+
+/* COLOR CUSTOMIZATION */
 
 function changeColor(color) {
-  document.documentElement.style.setProperty('--primary',color);
-  localStorage.setItem('moventraColor',color);
+
+  document.documentElement.style.setProperty(
+    "--primary",
+    color
+  );
+
+  localStorage.setItem("moventraColor", color);
+
 }
 
-if(localStorage.getItem('moventraDark')==='true') {
-  document.body.classList.add('dark');
+
+document.querySelectorAll(".color-choice")
+  .forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+      changeColor(button.dataset.color);
+
+    });
+
+  });
+
+
+const savedColor = localStorage.getItem("moventraColor");
+
+if (savedColor) {
+
+  changeColor(savedColor);
+
 }
 
-const savedColor=localStorage.getItem('moventraColor');
-if(savedColor) changeColor(savedColor);
-</script></body>
+</script>
+
+</body>
 </html>
